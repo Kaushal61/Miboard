@@ -40,7 +40,7 @@ public class K extends InputMethodService {
 
     class V extends View {
         final float d = getResources().getDisplayMetrics().density;
-        final int rh = Math.round(56 * d), pad = Math.round(4 * d);
+        final int rh = Math.round(47 * d), pad = Math.round(2 * d);
         final float ts1 = 22 * d, ts2 = 15 * d;
         final Paint pt = new Paint(Paint.ANTI_ALIAS_FLAG);
         boolean bd;
@@ -147,10 +147,8 @@ public class K extends InputMethodService {
                 } else if (x < 7.5f * u) {
                     CharSequence b = ic.getTextBeforeCursor(1, 0);
                     ic.commitText(" ", 1);
-                    if (b != null && b.length() == 1 && b.charAt(0) == '.' && sh == 0) {
-                        sh = 1;
-                        invalidate();
-                    }
+                    if (b != null && b.length() == 1 && b.charAt(0) == '.' && sh == 0) sh = 1;
+                    if (p != 0 || sh == 1) { p = 0; invalidate(); }
                 } else if (x < 8.5f * u) {
                     ic.commitText(".", 1);
                 } else {
