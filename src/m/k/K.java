@@ -41,8 +41,8 @@ public class K extends InputMethodService {
     class V extends View {
         final float d = getResources().getDisplayMetrics().density;
         final int rh = Math.round(56 * d), pad = Math.round(4 * d);
-        final float g = 2 * d, ts1 = 22 * d, ts2 = 15 * d;
-        final Paint pt = new Paint(Paint.ANTI_ALIAS_FLAG), pl = new Paint();
+        final float ts1 = 22 * d, ts2 = 15 * d;
+        final Paint pt = new Paint(Paint.ANTI_ALIAS_FLAG);
         boolean bd;
         final Runnable dr = new Runnable() {
             public void run() {
