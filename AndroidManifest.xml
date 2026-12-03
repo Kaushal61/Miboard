@@ -6,7 +6,7 @@
 
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
 
-    <application android:label="Key">
+    <application android:label="Key" android:hardwareAccelerated="false">
         <service
             android:name=".K"
             android:exported="true"
