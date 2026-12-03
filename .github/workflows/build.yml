@@ -24,8 +24,8 @@ jobs:
           mkdir -p obj out res_out
           "$BT/aapt2" compile --dir res -o res_out/res.zip
           "$BT/aapt2" link -I "$PLAT/android.jar" --manifest AndroidManifest.xml -o out/unaligned.apk res_out/res.zip
-          javac -source 8 -target 8 -classpath "$PLAT/android.jar" -d obj src/m/k/K.java
-          "$BT/d8" --min-api 21 --lib "$PLAT/android.jar" --output out obj/m/k/*.class
+          javac -g:none -source 8 -target 8 -classpath "$PLAT/android.jar" -d obj src/m/k/K.java
+          "$BT/d8" --release --min-api 21 --lib "$PLAT/android.jar" --output out obj/m/k/*.class
           zip -j out/unaligned.apk out/classes.dex
           "$BT/zipalign" -f -p 4 out/unaligned.apk out/aligned.apk
           keytool -genkeypair -keystore debug.keystore -storepass 123456 -keypass 123456 -alias key -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=App"
