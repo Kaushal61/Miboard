@@ -57,7 +57,7 @@ public class K extends InputMethodService {
             super(c);
             pt.setTextAlign(Paint.Align.CENTER);
             pt.setColor(0xFF000000);
-            pl.setStyle(Paint.Style.STROKE);
+            pt.setStrokeWidth(2 * d);
         }
 
         @Override
@@ -73,14 +73,9 @@ public class K extends InputMethodService {
         }
 
         void dk(Canvas cv, float x, float y, float w, String s) {
-            pl.setColor(0xFFDCDCDC);
-            pl.setStrokeWidth(d);
-            cv.drawRect(x + g, y + g, x + w - g, y + rh - g, pl);
             if (" ".equals(s)) {
-                pl.setColor(0xFF000000);
-                pl.setStrokeWidth(2 * d);
                 float cy = y + rh / 2f;
-                cv.drawLine(x + w * 0.2f, cy, x + w * 0.8f, cy, pl);
+                cv.drawLine(x + w * 0.2f, cy, x + w * 0.8f, cy, pt);
                 return;
             }
             pt.setTextSize(s.length() > 1 ? ts2 : ts1);
